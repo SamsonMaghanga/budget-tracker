@@ -1,7 +1,7 @@
 1. Start
 2. Show Welcome message
 3. Show the menu:
-	1.Add Income
+	1.Add income
 	2.Add expense
 	3.List transactions
 	4.Show summary
