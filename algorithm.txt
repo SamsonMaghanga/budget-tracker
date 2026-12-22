@@ -1,0 +1,25 @@
+1. Start
+2. Show Welcome message
+3. Show the menu:
+	1.Add Income
+	2.Add expense
+	3.List transactions
+	4.Show summary
+	0.Exit
+4.If the choice is 1 (Add income):
+	a. Ask for the date, amount, category and description.
+	b. Save it as an income.
+5. If the choice is 2 (Add expense):
+	a. Ask for the date, amount, category and description.
+	b. Save it as an expense.
+6.If the choice is 3 (List transactions):
+	a. If there are none, say "No transactions"
+	b. Otherwise, show each transactions one by one.
+7.If the choice is 4 (Show summary of expenditure)
+	a. Sum up all the income.
+	b. Sum up all the expenses.
+	c. Balance = total income - total expenses.
+	d. Show total income, total expenses and balance.
+8.If the choice is 0 (Exit) say goodbye and stop.
+9.If the choice is anything else, show an error message
+10.If the user did not choose the Exit, go back to step 3.
