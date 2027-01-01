@@ -11,6 +11,41 @@ class Transaction:
         self.type = ttype
 
 
+class BudgetTracker:
+    """Hold all transactions and work with them."""
+
+    def __init__(self):
+        self.transactions = []
+
+    def add_transaction(self, transaction):
+        """Add one transaction to the list."""
+        self.transactions.append(transaction)
+
+    def list_transactions(self):
+        """Print every transaction."""
+        if len(self.transactions) == 0:
+            print("No transactions yet.")
+        else:
+            for t in self.transactions:
+                print(t.date, t.type, t.amount, t.category, t.description)
+
+
+    def show_summary(self):
+        """Print total income, total expenses and balance."""
+        income = 0
+        expenses = 0
+
+        for t in self.transactions:
+            if t.type == "income":
+                income = income + t.amount
+            else:
+                expenses = expenses + t.amount
+
+        print("Total income:", income)
+        print("Total expenses:", expenses)
+        print("Balance:", income - expenses)
+
+
 def show_menu():
     """Print the menu options."""
     print()
