@@ -69,65 +69,28 @@ def get_amount():
             print("Please enter a number.")
 
 
-def add_income(transactions):                                
-    """Ask for the income details and add them to the list."""
+def add_income(tracker):
+    """Ask for the income details and add them to the tracker."""
     date = input("Date (YYYY-MM-DD): ")
     amount = get_amount()
     category = input("Category: ")
     description = input("Description: ")
 
-    transaction = {
-        "date": date,
-        "amount": amount,
-        "category": category,
-        "description": description,
-        "type": "income"
-    }
-    transactions.append(transaction)
+    transaction = Transaction(date, amount, category, description, "income")
+    tracker.add_transaction(transaction)
     print("Income added.")
 
 
-def add_expense(transactions):
-    """Ask for the expense details and add them to the list."""
+def add_expense(tracker):
+    """Ask for the expense details and add them to the tracker."""
     date = input("Date (YYYY-MM-DD): ")
     amount = get_amount()
     category = input("Category: ")
     description = input("Description: ")
 
-    transaction = {
-        "date": date,
-        "amount": amount,
-        "category": category,
-        "description": description,
-        "type": "expense"
-    }
-    transactions.append(transaction)
+    transaction = Transaction(date, amount, category, description, "expense")
+    tracker.add_transaction(transaction)
     print("Expense added.")
-
-
-def list_transactions(transactions):
-    """Print every transaction in the list."""
-    if len(transactions) == 0:
-        print("No transactions yet.")
-    else:
-        for t in transactions:
-            print(t["date"], t["type"], t["amount"], t["category"], t["description"])
-
-
-def show_summary(transactions):
-    """Print total income, total expenses and balance."""
-    income = 0
-    expenses = 0
-
-    for t in transactions:
-        if t["type"] == "income":
-            income = income + t["amount"]
-        else:
-            expenses = expenses + t["amount"]
-
-    print("Total income:", income)
-    print("Total expenses:", expenses)
-    print("Balance:", income - expenses)
 
 
 def get_choice(prompt):
@@ -137,7 +100,7 @@ def get_choice(prompt):
 
 def main():
     """Run the menu loop until the user chooses Exit."""
-    transactions = []                                        
+    tracker = BudgetTracker()
     print("Welcome to the Budget Tracker!")
 
     while True:
@@ -146,13 +109,13 @@ def main():
         choice = get_choice("Choose an option: ")
 
         if choice == "1":
-            add_income(transactions)                         
+            add_income(tracker)
         elif choice == "2":
-            add_expense(transactions)
+            add_expense(tracker)
         elif choice == "3":
-            list_transactions(transactions)
+            tracker.list_transactions()
         elif choice == "4":
-            show_summary(transactions)
+            tracker.show_summary()
         elif choice == "0":
             print("Goodbye!")
             break
