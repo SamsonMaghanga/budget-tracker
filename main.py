@@ -69,9 +69,20 @@ def list_transactions(transactions):
             print(t["date"], t["type"], t["amount"], t["category"], t["description"])
 
 
-def show_summary():
-    """Handle the Show summary option."""
-    print("Show summary selected - coming soon")
+def show_summary(transactions):
+    """Print total income, total expenses and balance."""
+    income = 0
+    expenses = 0
+
+    for t in transactions:
+        if t["type"] == "income":
+            income = income + t["amount"]
+        else:
+            expenses = expenses + t["amount"]
+
+    print("Total income:", income)
+    print("Total expenses:", expenses)
+    print("Balance:", income - expenses)
 
 
 def get_choice(prompt):
@@ -96,7 +107,7 @@ def main():
         elif choice == "3":
             list_transactions(transactions)
         elif choice == "4":
-            show_summary()
+            show_summary(transactions)
         elif choice == "0":
             print("Goodbye!")
             break
