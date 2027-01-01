@@ -1,5 +1,15 @@
 # Budget Tracker: a simple menu program to record income and expenses
 
+class Transaction:
+    """One income or expense."""
+
+    def __init__(self, date, amount, category, description, ttype):
+        self.date = date
+        self.amount = amount
+        self.category = category
+        self.description = description
+        self.type = ttype
+
 
 def show_menu():
     """Print the menu options."""
