@@ -42,9 +42,22 @@ def add_income(transactions):
     print("Income added.")
 
 
-def add_expense():
-    """Handle the Add expense option."""
-    print("Add expense selected - coming soon")
+def add_expense(transactions):
+    """Ask for the expense details and add them to the list."""
+    date = input("Date (YYYY-MM-DD): ")
+    amount = get_amount()
+    category = input("Category: ")
+    description = input("Description: ")
+
+    transaction = {
+        "date": date,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "type": "expense"
+    }
+    transactions.append(transaction)
+    print("Expense added.")
 
 
 def list_transactions():
@@ -75,7 +88,7 @@ def main():
         if choice == "1":
             add_income(transactions)                         
         elif choice == "2":
-            add_expense()
+            add_expense(transactions)
         elif choice == "3":
             list_transactions()
         elif choice == "4":
