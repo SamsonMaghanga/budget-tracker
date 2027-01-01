@@ -60,9 +60,13 @@ def add_expense(transactions):
     print("Expense added.")
 
 
-def list_transactions():
-    """Handle the List transactions option."""
-    print("List transactions selected - coming soon")
+def list_transactions(transactions):
+    """Print every transaction in the list."""
+    if len(transactions) == 0:
+        print("No transactions yet.")
+    else:
+        for t in transactions:
+            print(t["date"], t["type"], t["amount"], t["category"], t["description"])
 
 
 def show_summary():
@@ -90,7 +94,7 @@ def main():
         elif choice == "2":
             add_expense(transactions)
         elif choice == "3":
-            list_transactions()
+            list_transactions(transactions)
         elif choice == "4":
             show_summary()
         elif choice == "0":
