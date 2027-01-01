@@ -32,23 +32,33 @@ def show_summary():
     print("Show summary selected - coming soon")
 
 
-print("Welcome to the Budget Tracker!")
+def get_choice(prompt):
+    """Ask the user for a menu choice and return it."""
+    return input(prompt)
 
-while True:
-    show_menu()
 
-    choice = input("Choose an option: ")
+def main():
+    """Run the menu loop until the user chooses Exit."""
+    print("Welcome to the Budget Tracker!")
 
-    if choice == "1":
-        add_income()                                 
-    elif choice == "2":
-        add_expense()                                
-    elif choice == "3":
-        list_transactions()
-    elif choice == "4":
-        show_summary()
-    elif choice == "0":
-        print("Goodbye!")
-        break
-    else:
-        print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
+    while True:
+        show_menu()
+
+        choice = get_choice("Choose an option: ")
+
+        if choice == "1":
+            add_income()
+        elif choice == "2":
+            add_expense()
+        elif choice == "3":
+            list_transactions()
+        elif choice == "4":
+            show_summary()
+        elif choice == "0":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
+
+
+main()
