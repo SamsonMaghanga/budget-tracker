@@ -12,6 +12,16 @@ def show_menu():
     print()
 
 
+def add_income():                                    
+    """Handle the Add income option."""
+    print("Add income selected - coming soon")
+
+
+def add_expense():                                   
+    """Handle the Add expense option."""
+    print("Add expense selected - coming soon")
+
+
 print("Welcome to the Budget Tracker!")
 
 while True:
@@ -20,9 +30,9 @@ while True:
     choice = input("Choose an option: ")
 
     if choice == "1":
-        print("Add income selected - coming soon")
+        add_income()                                 
     elif choice == "2":
-        print("Add expense selected - coming soon")
+        add_expense()                                
     elif choice == "3":
         print("List transactions selected - coming soon")
     elif choice == "4":
