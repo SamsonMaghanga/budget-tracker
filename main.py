@@ -1,8 +1,8 @@
 # Shows the Budget Tracker menu until the user chooses Exit
 
-print("Welcome to the Budget Tracker!")
 
-while True:
+def show_menu():
+    """Print the menu options."""
     print()
     print("1) Add income")
     print("2) Add expense")
@@ -10,6 +10,12 @@ while True:
     print("4) Show summary")
     print("0) Exit")
     print()
+
+
+print("Welcome to the Budget Tracker!")
+
+while True:
+    show_menu()
 
     choice = input("Choose an option: ")
 
