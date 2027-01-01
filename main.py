@@ -22,6 +22,16 @@ def add_expense():
     print("Add expense selected - coming soon")
 
 
+def list_transactions():
+    """Handle the List transactions option."""
+    print("List transactions selected - coming soon")
+
+
+def show_summary():
+    """Handle the Show summary."""
+    print("Show summary selected - coming soon")
+
+
 print("Welcome to the Budget Tracker!")
 
 while True:
@@ -34,9 +44,9 @@ while True:
     elif choice == "2":
         add_expense()                                
     elif choice == "3":
-        print("List transactions selected - coming soon")
+        list_transactions()
     elif choice == "4":
-        print("Show summary selected - coming soon")
+        show_summary()
     elif choice == "0":
         print("Goodbye!")
         break
