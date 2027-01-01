@@ -1,4 +1,4 @@
-# Shows the Budget Tracker menu until the user chooses Exit
+# Budget Tracker: a simple menu program to record income and expenses
 
 
 def show_menu():
@@ -12,12 +12,37 @@ def show_menu():
     print()
 
 
-def add_income():                                    
-    """Handle the Add income option."""
-    print("Add income selected - coming soon")
+def get_amount():                                            
+    """Ask until the user types a positive number, then return it."""
+    while True:
+        try:
+            amount = float(input("Amount: "))
+            if amount > 0:
+                return amount
+            print("Amount must be more than 0.")
+        except ValueError:
+            print("Please enter a number.")
 
 
-def add_expense():                                   
+def add_income(transactions):                                
+    """Ask for the income details and add them to the list."""
+    date = input("Date (YYYY-MM-DD): ")
+    amount = get_amount()
+    category = input("Category: ")
+    description = input("Description: ")
+
+    transaction = {
+        "date": date,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "type": "income"
+    }
+    transactions.append(transaction)
+    print("Income added.")
+
+
+def add_expense():
     """Handle the Add expense option."""
     print("Add expense selected - coming soon")
 
@@ -28,7 +53,7 @@ def list_transactions():
 
 
 def show_summary():
-    """Handle the Show summary."""
+    """Handle the Show summary option."""
     print("Show summary selected - coming soon")
 
 
@@ -39,6 +64,7 @@ def get_choice(prompt):
 
 def main():
     """Run the menu loop until the user chooses Exit."""
+    transactions = []                                        
     print("Welcome to the Budget Tracker!")
 
     while True:
@@ -47,7 +73,7 @@ def main():
         choice = get_choice("Choose an option: ")
 
         if choice == "1":
-            add_income()
+            add_income(transactions)                         
         elif choice == "2":
             add_expense()
         elif choice == "3":
